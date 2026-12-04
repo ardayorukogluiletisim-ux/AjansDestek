@@ -3,32 +3,40 @@
     ViewData["Title"] = "Teklif Al";
 }
 
-<div class="row justify-content-center">
-    <div class="col-lg-7">
-        <h1 class="mb-4">Teklif Al</h1>
+<div class="teklif-sayfa">
+    <section class="teklif-tanitim">
+        <h1>Projeni anlat, teklifini hazırlayalım.</h1>
+        <p>Formu doldur, ihtiyacını inceleyip sana dönelim.</p>
+        <ol>
+            <li>Talebini gönder</li>
+            <li>Ekibimiz incelesin</li>
+            <li>Teklifin sana ulaşsın</li>
+        </ol>
+    </section>
 
+    <section class="teklif-form">
         @if (TempData["Mesaj"] != null)
         {
             <div class="alert alert-success">@TempData["Mesaj"]</div>
         }
 
-        <form asp-action="Olustur" method="post" class="card card-body shadow-sm">
-            <div class="mb-3">
+        <form asp-action="Olustur" method="post" class="row g-3">
+            <div class="col-12">
                 <label asp-for="AdSoyad" class="form-label"></label>
                 <input asp-for="AdSoyad" class="form-control" />
-                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                <span asp-validation-for="AdSoyad" class="text-danger small"></span>
             </div>
-            <div class="mb-3">
+            <div class="col-md-6">
                 <label asp-for="Eposta" class="form-label"></label>
                 <input asp-for="Eposta" class="form-control" />
-                <span asp-validation-for="Eposta" class="text-danger"></span>
+                <span asp-validation-for="Eposta" class="text-danger small"></span>
             </div>
-            <div class="mb-3">
+            <div class="col-md-6">
                 <label asp-for="Telefon" class="form-label"></label>
                 <input asp-for="Telefon" class="form-control" />
-                <span asp-validation-for="Telefon" class="text-danger"></span>
+                <span asp-validation-for="Telefon" class="text-danger small"></span>
             </div>
-            <div class="mb-3">
+            <div class="col-md-6">
                 <label asp-for="HizmetTuru" class="form-label"></label>
                 <select asp-for="HizmetTuru" class="form-select">
                     <option value="">Seçiniz</option>
@@ -36,9 +44,9 @@
                     <option>Logo Tasarımı</option>
                     <option>Sosyal Medya</option>
                 </select>
-                <span asp-validation-for="HizmetTuru" class="text-danger"></span>
+                <span asp-validation-for="HizmetTuru" class="text-danger small"></span>
             </div>
-            <div class="mb-3">
+            <div class="col-md-6">
                 <label asp-for="ButceAraligi" class="form-label"></label>
                 <select asp-for="ButceAraligi" class="form-select">
                     <option value="">Belirtmek istemiyorum</option>
@@ -47,14 +55,16 @@
                     <option>40.000 TL üstü</option>
                 </select>
             </div>
-            <div class="mb-3">
+            <div class="col-12">
                 <label asp-for="Aciklama" class="form-label"></label>
                 <textarea asp-for="Aciklama" class="form-control" rows="4"></textarea>
-                <span asp-validation-for="Aciklama" class="text-danger"></span>
+                <span asp-validation-for="Aciklama" class="text-danger small"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Gönder</button>
+            <div class="col-12">
+                <button type="submit" class="btn-teklif">Teklif İste</button>
+            </div>
         </form>
-    </div>
+    </section>
 </div>
 
 @section Scripts {

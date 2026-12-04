@@ -29,3 +29,109 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Teklif sayfası */
+body {
+    background: #f4f1ea;
+}
+
+.teklif-sayfa {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    margin: 1.5rem 0 3rem;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(20, 40, 35, .12);
+}
+
+.teklif-tanitim {
+    background: #12332b;
+    color: #fff;
+    padding: 3rem 2.5rem;
+}
+
+    .teklif-tanitim h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.15;
+    }
+
+    .teklif-tanitim p {
+        color: #c4d6cf;
+        margin: 1rem 0 2.5rem;
+    }
+
+    .teklif-tanitim ol {
+        list-style: none;
+        padding: 0;
+        counter-reset: adim;
+    }
+
+    .teklif-tanitim li {
+        counter-increment: adim;
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+        margin-bottom: 1.2rem;
+    }
+
+        .teklif-tanitim li::before {
+            content: counter(adim);
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #ff7a45;
+            color: #12332b;
+            font-weight: 700;
+        }
+
+.teklif-form {
+    padding: 2.5rem;
+}
+
+    .teklif-form .form-label {
+        font-weight: 600;
+        font-size: .9rem;
+        color: #12332b;
+    }
+
+    .teklif-form .form-control,
+    .teklif-form .form-select {
+        border-radius: 12px;
+        padding: .7rem .9rem;
+        background-color: #faf9f6;
+        border-color: #e3ded3;
+    }
+
+        .teklif-form .form-control:focus,
+        .teklif-form .form-select:focus {
+            border-color: #12332b;
+            box-shadow: 0 0 0 4px rgba(18, 51, 43, .12);
+        }
+
+.btn-teklif {
+    width: 100%;
+    padding: .85rem;
+    border: 0;
+    border-radius: 12px;
+    background: #ff7a45;
+    color: #12332b;
+    font-weight: 700;
+}
+
+    .btn-teklif:hover {
+        background: #ff8f61;
+    }
+
+@media (max-width: 800px) {
+    .teklif-sayfa {
+        grid-template-columns: 1fr;
+    }
+
+    .teklif-tanitim, .teklif-form {
+        padding: 1.75rem;
+    }
+}

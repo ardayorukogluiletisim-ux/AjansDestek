@@ -1,0 +1,44 @@
+﻿@model List<AjansDestek.Models.TeklifTalebi>
+@{
+    ViewData["Title"] = "Yönetici Paneli";
+    string[] durumlar = { "Yeni", "Yapılıyor", "Onayda", "Bitti" };
+}
+
+<h1 class="mb-4">Gelen Talepler (@Model.Count)</h1>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Müşteri</th>
+                <th>Hizmet</th>
+                <th>Açıklama</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@t.AdSoyad<br /><small class="text-muted">@t.Eposta · @t.Telefon</small></td>
+                    <td>@t.HizmetTuru<br /><small class="text-muted">@t.ButceAraligi</small></td>
+                    <td>@t.Aciklama</td>
+                    <td>
+                        <form asp-action="DurumGuncelle" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@t.Id" />
+                            <select name="durum" class="form-select form-select-sm">
+                                @foreach (var d in durumlar)
+                                {
+                                    <option value="@d" selected="@(t.Durum == d)">@d</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
