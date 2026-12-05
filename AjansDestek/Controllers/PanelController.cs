@@ -56,9 +56,9 @@ namespace AjansDestek.Controllers
             _db.TeklifTalepleri.Remove(talep);
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }                       // Sil metodu burada bitiyor
+        }                    
 
-        // ↓↓↓ BURAYA EKLE ↓↓↓
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DurumGuncelle(int id, string durum)
