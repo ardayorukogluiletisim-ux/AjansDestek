@@ -10,6 +10,8 @@ Ajanslar için teklif talebi ve iş takip uygulaması. Müşteri teklif ister ve
 - Takip sayfasında ad ve e-posta maskeleme
 - Çerez tabanlı yönetici girişi
 - Yönetici panelinde özet kartları, arama, durum filtresi, durum güncelleme ve silme
+- Talep detay sayfası ve tarihli iç notlar
+- Teslim tarihi belirleme ve gecikme uyarısı
 
 ## Teknolojiler
 
@@ -53,8 +55,6 @@ C#, ASP.NET Core MVC (.NET 10), Entity Framework Core, SQL Server LocalDB, Boots
 
 ## Planlanan Geliştirmeler
 
-- Talep detay sayfası ve iç notlar
-- Teslim tarihi ve geciken iş takibi
 - Takip kodunun e-posta ile gönderilmesi
 - Giriş ve sorgulama için deneme sınırı
 - Canlı yayın
