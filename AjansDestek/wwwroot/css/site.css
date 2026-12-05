@@ -290,3 +290,12 @@ body {
         background: #1d4d41;
         color: #fff;
     }
+
+a.ozet-kart {
+    text-decoration: none;
+    display: block;
+}
+
+    a.ozet-kart:hover {
+        box-shadow: 0 8px 20px rgba(20, 40, 35, .12);
+    }

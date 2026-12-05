@@ -15,15 +15,50 @@ namespace AjansDestek.Controllers
             _db = db;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? ara, string? durum)
         {
-            var talepler = await _db.TeklifTalepleri
-                .OrderByDescending(t => t.OlusturmaTarihi)
-                .ToListAsync();
+            var sorgu = _db.TeklifTalepleri.AsQueryable();
 
-            return View(talepler);
+            if (!string.IsNullOrWhiteSpace(ara))
+            {
+                var metin = ara.Trim();
+                sorgu = sorgu.Where(t => t.AdSoyad.Contains(metin)
+                                      || t.Eposta.Contains(metin)
+                                      || (t.TakipKodu != null && t.TakipKodu.Contains(metin)));
+            }
+
+            if (!string.IsNullOrEmpty(durum))
+            {
+                sorgu = sorgu.Where(t => t.Durum == durum);
+            }
+
+            ViewData["Ara"] = ara;
+            ViewData["Durum"] = durum;
+            ViewData["sayilar"] = await _db.TeklifTalepleri
+                .GroupBy(t => t.Durum)
+                .Select(g => new { g.Key, Adet = g.Count() })
+                .ToDictionaryAsync(x => x.Key, x => x.Adet);
+
+            return View(await sorgu.OrderByDescending(t => t.OlusturmaTarihi).ToListAsync());
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Sil(int id)
+        {
+            var talep = await _db.TeklifTalepleri.FindAsync(id);
+
+            if (talep == null)
+            {
+                return NotFound();
+            }
+
+            _db.TeklifTalepleri.Remove(talep);
+            await _db.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }                       // Sil metodu burada bitiyor
+
+        // ↓↓↓ BURAYA EKLE ↓↓↓
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DurumGuncelle(int id, string durum)
@@ -40,5 +75,7 @@ namespace AjansDestek.Controllers
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-    }
-}
+       
+
+    }                           
+}                               
