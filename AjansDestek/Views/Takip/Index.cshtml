@@ -1,6 +1,16 @@
 ﻿@model List<AjansDestek.Models.TeklifTalebi>
 @{
     ViewData["Title"] = "Talep Takibi";
+
+    string Maskele(string metin) =>
+        string.Join(" ", metin.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                              .Select(kelime => kelime[0] + "****"));
+
+    string EpostaMaskele(string eposta)
+    {
+        var at = eposta.IndexOf('@');
+        return at > 0 ? eposta[0] + "****" + eposta.Substring(at) : "****";
+    }
 }
 
 <div class="giris-kart teklif-takip">
@@ -30,7 +40,8 @@
     {
         <div class="alert alert-success mt-3">
             <strong>@t.HizmetTuru</strong>: @t.Durum<br />
+            @Maskele(t.AdSoyad) <br /> @EpostaMaskele(t.Eposta)<br />
             <small>@t.OlusturmaTarihi.ToString("dd.MM.yyyy") · Kod: @(t.TakipKodu ?? "yok")</small>
         </div>
     }
-</div>
+    </div>
