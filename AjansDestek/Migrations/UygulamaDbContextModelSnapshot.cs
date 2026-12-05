@@ -22,6 +22,32 @@ namespace AjansDestek.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AjansDestek.Models.TalepNotu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Metin")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TeklifTalebiId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeklifTalebiId");
+
+                    b.ToTable("TalepNotlari");
+                });
+
             modelBuilder.Entity("AjansDestek.Models.TeklifTalebi", b =>
                 {
                     b.Property<int>("Id")
@@ -72,6 +98,22 @@ namespace AjansDestek.Migrations
                         .HasFilter("[TakipKodu] IS NOT NULL");
 
                     b.ToTable("TeklifTalepleri");
+                });
+
+            modelBuilder.Entity("AjansDestek.Models.TalepNotu", b =>
+                {
+                    b.HasOne("AjansDestek.Models.TeklifTalebi", "TeklifTalebi")
+                        .WithMany("Notlar")
+                        .HasForeignKey("TeklifTalebiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TeklifTalebi");
+                });
+
+            modelBuilder.Entity("AjansDestek.Models.TeklifTalebi", b =>
+                {
+                    b.Navigation("Notlar");
                 });
 #pragma warning restore 612, 618
         }

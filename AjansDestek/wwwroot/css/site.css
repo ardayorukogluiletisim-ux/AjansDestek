@@ -299,3 +299,33 @@ a.ozet-kart {
     a.ozet-kart:hover {
         box-shadow: 0 8px 20px rgba(20, 40, 35, .12);
     }
+
+/* Detay */
+.detay {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.detay-kart {
+    background: #fff;
+    border-radius: 18px;
+    padding: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+    .detay-kart h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #12332b;
+        margin-bottom: 1rem;
+    }
+
+.not {
+    border-left: 4px solid #ff7a45;
+    background: #faf9f6;
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    margin-bottom: .75rem;
+}

@@ -1,0 +1,39 @@
+﻿@model AjansDestek.Models.TeklifTalebi
+@{
+    ViewData["Title"] = "Talep Detayı";
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mt-2">← Panele dön</a>
+<h1 class="panel-baslik">@Model.AdSoyad</h1>
+
+<div class="detay">
+    <section class="detay-kart">
+        <h2>Talep Bilgileri</h2>
+        <p><b>Takip kodu:</b> @(Model.TakipKodu ?? "yok")</p>
+        <p><b>Durum:</b> @Model.Durum</p>
+        <p><b>Tarih:</b> @Model.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+        <p><b>E-posta:</b> @Model.Eposta</p>
+        <p><b>Telefon:</b> @(Model.Telefon ?? "belirtilmedi")</p>
+        <p><b>Hizmet:</b> @Model.HizmetTuru</p>
+        <p><b>Bütçe:</b> @(Model.ButceAraligi ?? "belirtilmedi")</p>
+        <p><b>Açıklama:</b> @Model.Aciklama</p>
+    </section>
+
+    <section class="detay-kart">
+        <h2>İç Notlar (@Model.Notlar.Count)</h2>
+
+        <form asp-action="NotEkle" asp-route-id="@Model.Id" method="post" class="mb-3">
+            <textarea name="metin" class="form-control mb-2" rows="3" maxlength="500"
+                      placeholder="Örn. Müşteri arandı, logo örneği istendi." required></textarea>
+            <button type="submit" class="btn btn-panel">Not Ekle</button>
+        </form>
+
+        @foreach (var n in Model.Notlar)
+        {
+            <div class="not">
+                <small class="text-muted">@n.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+                <p class="m-0">@n.Metin</p>
+            </div>
+        }
+    </section>
+</div>

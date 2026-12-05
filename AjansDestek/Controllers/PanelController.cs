@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using AjansDestek.Models;
 
 namespace AjansDestek.Controllers
 {
@@ -75,7 +76,41 @@ namespace AjansDestek.Controllers
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-       
 
+        public async Task<IActionResult> Detay(int id)
+        {
+            var talep = await _db.TeklifTalepleri
+                .Include(t => t.Notlar.OrderByDescending(n => n.Tarih))
+                .FirstOrDefaultAsync(t => t.Id == id);
+
+            if (talep == null)
+            {
+                return NotFound();
+            }
+
+            return View(talep);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> NotEkle(int id, string? metin)
+        {
+            var talep = await _db.TeklifTalepleri.FindAsync(id);
+
+            if (talep == null)
+            {
+                return NotFound();
+            }
+
+            metin = metin?.Trim();
+
+            if (!string.IsNullOrEmpty(metin) && metin.Length <= 500)
+            {
+                _db.TalepNotlari.Add(new TalepNotu { TeklifTalebiId = id, Metin = metin });
+                await _db.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Detay), new { id });
+        }
     }                           
 }                               

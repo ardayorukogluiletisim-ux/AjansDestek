@@ -17,5 +17,9 @@ namespace AjansDestek.Data
                 .HasIndex(t => t.TakipKodu)
                 .IsUnique();
         }
+
+        public DbSet<TalepNotu> TalepNotlari { get; set; }
+
+       
     }
 }
