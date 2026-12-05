@@ -1,9 +1,11 @@
 ﻿using AjansDestek.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AjansDestek.Controllers
 {
+    [Authorize]
     public class PanelController : Controller
     {
         private readonly UygulamaDbContext _db;

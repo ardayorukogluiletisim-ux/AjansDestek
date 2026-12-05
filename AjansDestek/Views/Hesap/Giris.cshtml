@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Yönetici Girişi";
+}
+
+<div class="giris-kart">
+    <h1>Yönetici Girişi</h1>
+
+    @if (ViewData["Hata"] != null)
+    {
+        <div class="alert alert-danger">@ViewData["Hata"]</div>
+    }
+
+    <form asp-controller="Hesap" asp-action="Giris" method="post" class="teklif-form p-0">
+        <label for="kullaniciAdi" class="form-label">Kullanıcı Adı</label>
+        <input id="kullaniciAdi" name="kullaniciAdi" class="form-control mb-3" required />
+
+        <label for="sifre" class="form-label">Şifre</label>
+        <input id="sifre" name="sifre" type="password" class="form-control mb-4" required />
+
+        <button type="submit" class="btn-teklif">Giriş Yap</button>
+    </form>
+</div>

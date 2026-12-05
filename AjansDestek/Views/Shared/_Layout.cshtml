@@ -30,6 +30,12 @@
                             <a class="nav-link text-dark" asp-controller="Panel" asp-action="Index">Panel</a>
                         </li>
                     </ul>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Hesap" asp-action="Cikis" method="post">
+                            <button type="submit" class="btn btn-outline-dark btn-sm">Çıkış</button>
+                        </form>
+                    }
                 </div>
             </div>
         </nav>
