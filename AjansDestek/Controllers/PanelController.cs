@@ -112,5 +112,24 @@ namespace AjansDestek.Controllers
 
             return RedirectToAction(nameof(Detay), new { id });
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> TeslimGuncelle(int id, DateTime? teslimTarihi)
+        {
+            var talep = await _db.TeklifTalepleri.FindAsync(id);
+
+            if (talep == null)
+            {
+                return NotFound();
+            }
+            if (teslimTarihi != null && teslimTarihi.Value.Date <= DateTime.Today)
+            {
+                TempData["TarihHata"] = "Teslim tarihi bugünden sonra olmalı.";
+                return RedirectToAction(nameof(Detay), new { id });
+            }
+            talep.TeslimTarihi = teslimTarihi;
+            await _db.SaveChangesAsync();
+            return RedirectToAction(nameof(Detay), new { id });
+        }
     }                           
 }                               

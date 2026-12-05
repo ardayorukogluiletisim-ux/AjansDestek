@@ -36,6 +36,9 @@ namespace AjansDestek.Models
 
         public string Durum { get; set; } = "Yeni";
 
+        [DataType(DataType.Date)]
+        public DateTime? TeslimTarihi { get; set; }
+
         public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;
 
         public List<TalepNotu> Notlar { get; set; } = new();

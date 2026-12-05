@@ -17,6 +17,22 @@
         <p><b>Hizmet:</b> @Model.HizmetTuru</p>
         <p><b>Bütçe:</b> @(Model.ButceAraligi ?? "belirtilmedi")</p>
         <p><b>Açıklama:</b> @Model.Aciklama</p>
+        @if (Model.TeslimTarihi < DateTime.Today && Model.Durum != "Bitti")
+        {
+            <div class="alert alert-danger">Bu iş gecikti!</div>
+        }
+
+        <p class="mb-1"><b>Teslim tarihi:</b></p>
+        @if (TempData["TarihHata"] != null)
+        {
+            <div class="alert alert-warning">@TempData["TarihHata"]</div>
+        }
+        <form asp-action="TeslimGuncelle" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <input type="date" name="teslimTarihi" class="form-control"
+                   min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                   value="@Model.TeslimTarihi?.ToString("yyyy-MM-dd")" />
+            <button type="submit" class="btn btn-panel">Kaydet</button>
+        </form>
     </section>
 
     <section class="detay-kart">
