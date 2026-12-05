@@ -11,5 +11,11 @@ namespace AjansDestek.Data
         }
 
         public DbSet<TeklifTalebi> TeklifTalepleri { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<TeklifTalebi>()
+                .HasIndex(t => t.TakipKodu)
+                .IsUnique();
+        }
     }
 }

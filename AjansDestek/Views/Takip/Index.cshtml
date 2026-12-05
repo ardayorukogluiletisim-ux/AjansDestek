@@ -1,0 +1,36 @@
+﻿@model List<AjansDestek.Models.TeklifTalebi>
+@{
+    ViewData["Title"] = "Talep Takibi";
+}
+
+<div class="giris-kart teklif-takip">
+    <h1>Talebini Takip Et</h1>
+
+    <form asp-controller="Takip" asp-action="Index" method="get" class="teklif-form p-0">
+        <label for="kod" class="form-label">Takip Kodu</label>
+        <input id="kod" name="kod" class="form-control mb-3" placeholder="AD-XXXXXXXX" required />
+        <button type="submit" class="btn-teklif">Sorgula</button>
+    </form>
+
+    <details class="mt-3">
+        <summary>Kodumu unuttum</summary>
+        <form asp-controller="Takip" asp-action="Bul" method="post" class="teklif-form p-0 mt-3">
+            <input name="eposta" type="email" class="form-control mb-2" placeholder="E-posta" required />
+            <input name="telefon" class="form-control mb-3" placeholder="Formdaki telefon" required />
+            <button type="submit" class="btn-teklif">Talebimi Bul</button>
+        </form>
+    </details>
+
+    @if (ViewData["Arandi"] != null && Model.Count == 0)
+    {
+        <div class="alert alert-warning mt-3">Kayıt bulunamadı. Bilgileri kontrol et veya ajansla iletişime geç.</div>
+    }
+
+    @foreach (var t in Model)
+    {
+        <div class="alert alert-success mt-3">
+            <strong>@t.HizmetTuru</strong>: @t.Durum<br />
+            <small>@t.OlusturmaTarihi.ToString("dd.MM.yyyy") · Kod: @(t.TakipKodu ?? "yok")</small>
+        </div>
+    }
+</div>

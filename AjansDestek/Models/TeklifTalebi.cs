@@ -31,6 +31,9 @@ namespace AjansDestek.Models
         [Display(Name = "Açıklama")]
         public string Aciklama { get; set; } = "";
 
+        [StringLength(20)]
+        public string? TakipKodu { get; set; }
+
         public string Durum { get; set; } = "Yeni";
 
         public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;

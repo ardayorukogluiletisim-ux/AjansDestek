@@ -58,10 +58,18 @@ namespace AjansDestek.Migrations
                     b.Property<DateTime>("OlusturmaTarihi")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("TakipKodu")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("Telefon")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TakipKodu")
+                        .IsUnique()
+                        .HasFilter("[TakipKodu] IS NOT NULL");
 
                     b.ToTable("TeklifTalepleri");
                 });

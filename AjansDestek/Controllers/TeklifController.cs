@@ -1,6 +1,7 @@
 ﻿using AjansDestek.Data;
 using AjansDestek.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography;
 
 namespace AjansDestek.Controllers
 {
@@ -29,10 +30,11 @@ namespace AjansDestek.Controllers
                 return View(talep);
             }
 
+            talep.TakipKodu = "AD-" + RandomNumberGenerator.GetString("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 8);
             _db.TeklifTalepleri.Add(talep);
             await _db.SaveChangesAsync();
 
-            TempData["Mesaj"] = "Teşekkürler, form başarıyla gönderildi.";
+            TempData["Mesaj"] = $"Teşekkürler! Takip kodun: {talep.TakipKodu}. Bu kodu sakla.";
             return RedirectToAction(nameof(Olustur));
         }
     }

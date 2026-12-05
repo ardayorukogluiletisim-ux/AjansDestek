@@ -43,7 +43,7 @@
                 @foreach (var t in Model)
                 {
                     <tr>
-                        <td>@t.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@t.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")<br /><code>@(t.TakipKodu ?? "Kod yok")</code></td>
                         <td>@t.AdSoyad<br /><small class="text-muted">@t.Eposta<br />@t.Telefon</small></td>
                         <td>@t.HizmetTuru<br /><small class="text-muted">@t.ButceAraligi</small></td>
                         <td>@t.Aciklama</td>
